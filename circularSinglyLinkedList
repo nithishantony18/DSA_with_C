@@ -1,0 +1,94 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node {
+    int data;
+    struct node *next;
+};
+
+/* Insert at beginning */
+struct node *insertb(struct node *h, int data) {
+    struct node *nn = (struct node *)malloc(sizeof(struct node));
+    nn->data = data;
+
+    if (h == NULL) {
+        nn->next = nn;   // circular
+        return nn;
+    }
+
+    struct node *temp = h;
+    while (temp->next != h)
+        temp = temp->next;
+
+    nn->next = h;
+    temp->next = nn;
+    h = nn;
+
+    return h;
+}
+
+/* Insert at end */
+struct node *inserte(struct node *h, int data) {
+    struct node *nn = (struct node *)malloc(sizeof(struct node));
+    nn->data = data;
+
+    if (h == NULL) {
+        nn->next = nn;
+        return nn;
+    }
+
+    struct node *temp = h;
+    while (temp->next != h)
+        temp = temp->next;
+
+    temp->next = nn;
+    nn->next = h;
+
+    return h;
+}
+
+/* Insert after a given key */
+void insertp(struct node *h, int key, int data) {
+    if (h == NULL)
+        return;
+
+    struct node *temp = h;
+    do {
+        if (temp->data == key) {
+            struct node *nn = (struct node *)malloc(sizeof(struct node));
+            nn->data = data;
+            nn->next = temp->next;
+            temp->next = nn;
+            return;
+        }
+        temp = temp->next;
+    } while (temp != h);
+}
+
+/* Display list */
+void display(struct node *h) {
+    if (h == NULL) {
+        printf("List is empty\n");
+        return;
+    }
+
+    struct node *temp = h;
+    do {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    } while (temp != h);
+    printf("(back to head)\n");
+}
+
+int main() {
+    struct node *head = NULL;
+
+    head = insertb(head, 10);
+    head = insertb(head, 5);
+    head = inserte(head, 20);
+    insertp(head, 10, 15);
+
+    display(head);
+
+    return 0;
+}
